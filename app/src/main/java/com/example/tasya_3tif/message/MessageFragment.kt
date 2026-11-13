@@ -8,6 +8,11 @@ import android.view.ViewGroup
 import androidx.appcompat.app.AppCompatActivity
 import com.example.tasya_3tif.R
 import com.example.tasya_3tif.databinding.FragmentMessageBinding
+import android.view.MenuInflater
+import com.example.tasya_3tif.message.tutorial.TutorialMessageActivity
+import android.content.Intent
+import android.view.MenuItem
+import android.view.Menu
 
 class MessageFragment : Fragment() {
     private var _binding: FragmentMessageBinding? = null
@@ -37,9 +42,24 @@ class MessageFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         (requireActivity() as AppCompatActivity).setSupportActionBar(binding.toolbar)
         (requireActivity() as AppCompatActivity).supportActionBar?.apply {
-            title = "Home"
+            title = "Message"
+            setHasOptionsMenu(true)
         }
         val adapter = MessageAdapter(requireContext(), messageList)
         binding.listMessageItems.adapter = adapter
+    }
+    override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
+        inflater.inflate(R.menu.message_toolbar_menu, menu)
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            R.id.action_tutorial -> {
+                val intent = Intent(requireContext(), TutorialMessageActivity::class.java)
+                startActivity(intent)
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
     }
 }
