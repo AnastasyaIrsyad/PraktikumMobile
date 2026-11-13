@@ -15,6 +15,7 @@ import com.example.tasya_3tif.home.pertemuan_4.FourthActivity
 import com.example.tasya_3tif.home.pertemuan_5.FifthActivity
 import com.example.tasya_3tif.home.pertemuan_7.SeventhActivity
 import com.example.tasya_3tif.home.pertemuan_10.TenthActivity
+import com.example.tasya_3tif.home.pertemuan_11.EleventhActivity
 import androidx.appcompat.app.AppCompatActivity
 import com.example.tasya_3tif.AuthActivity
 
@@ -85,6 +86,10 @@ class HomeFragment : Fragment() {
         }
         binding.btnToTenth.setOnClickListener {
             val intent = Intent(requireContext(), TenthActivity::class.java)
+            startActivity(intent)
+        }
+        binding.btnToEleventh.setOnClickListener {
+            val intent = Intent(requireContext(), EleventhActivity::class.java)
             startActivity(intent)
         }
     }
