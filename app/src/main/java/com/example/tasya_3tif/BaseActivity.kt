@@ -8,6 +8,7 @@ import androidx.core.view.WindowInsetsCompat
 import com.example.tasya_3tif.databinding.ActivityBaseBinding
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import com.example.tasya_3tif.Note.NoteFragment
 import com.example.tasya_3tif.home.HomeFragment
 import com.example.tasya_3tif.message.MessageFragment
 import com.example.tasya_3tif.more.MoreFragment
@@ -37,6 +38,10 @@ class BaseActivity : AppCompatActivity() {
                 }
                 R.id.more -> {
                     replaceFragment(MoreFragment())
+                    true
+                }
+                R.id.note -> {
+                    replaceFragment(NoteFragment())
                     true
                 }
 
