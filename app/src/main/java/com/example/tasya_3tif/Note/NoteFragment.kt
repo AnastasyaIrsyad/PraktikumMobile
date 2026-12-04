@@ -35,7 +35,7 @@ class NoteFragment : Fragment() {
 
         (requireActivity() as AppCompatActivity).setSupportActionBar(binding.toolbar)
         (requireActivity() as AppCompatActivity).supportActionBar?.apply {
-            title = "Home"
+            title = "Note"
         }
         binding.fabAddNote.setOnClickListener {
             startActivity(Intent(requireContext(), NoteFormActivity::class.java))

@@ -17,7 +17,14 @@ import com.example.tasya_3tif.home.pertemuan_7.SeventhActivity
 import com.example.tasya_3tif.home.pertemuan_10.TenthActivity
 import com.example.tasya_3tif.home.pertemuan_11.EleventhActivity
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.tasya_3tif.AuthActivity
+import com.example.tasya_3tif.data.api.CatFactApiClient
+import com.example.tasya_3tif.data.api.PhotoApiClient
+import com.example.tasya_3tif.home.photo.PhotoAdapter
+import kotlinx.coroutines.launch
 
 
 class HomeFragment : Fragment() {
@@ -91,6 +98,43 @@ class HomeFragment : Fragment() {
         binding.btnToEleventh.setOnClickListener {
             val intent = Intent(requireContext(), EleventhActivity::class.java)
             startActivity(intent)
+        }
+        binding.btnRefresh.setOnClickListener {
+            loadCatFact()
+        }
+        loadCatFact()
+        loadPhoto()
+    }
+    private fun loadCatFact() {
+        lifecycleScope.launch {
+            try {
+                val response = CatFactApiClient.apiService.getCatFact()
+                binding.tvCatFact.text = "\"${response.fact}\""
+            } catch (e: Exception) {
+                binding.tvCatFact.text = "Gagal mengambil fakta kucing."
+            }
+        }
+    }
+
+    private fun loadPhoto() {
+        lifecycleScope.launch {
+            try {
+                val photos = PhotoApiClient.apiService.getPhotos()
+                val adapter = PhotoAdapter(photos)
+                binding.rvGallery.adapter = adapter
+
+                /** List Tampil Vertical*/
+                //binding.rvGallery.layoutManager = LinearLayoutManager(requireContext())
+
+                /** List Tampil Horizontal */
+                //binding.rvGallery.layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+
+                /** List Tampil Grid */
+                binding.rvGallery.layoutManager = GridLayoutManager(requireContext(), 2)
+
+            } catch (e: Exception) {
+                Toast.makeText(requireContext(), "Gagal memuat gambar", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 }
